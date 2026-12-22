@@ -1,145 +1,130 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cloud File Tracker</title>
-<style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #0b1220;
-  color: #f1f5f9;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-}
-.container {
-  width: 100%;
-  max-width: 620px;
-  background: #172235;
-  border: 1px solid #334155;
-  border-radius: 18px;
-  padding: 35px;
-}
-h1 { margin-top: 0; font-size: 28px; }
-.subtitle { color: #94a3b8; line-height: 1.6; }
-.upload-area {
-  border: 2px dashed #64748b;
-  border-radius: 12px;
-  padding: 35px 15px;
-  text-align: center;
-  margin: 25px 0;
-}
-input { max-width: 100%; margin-top: 15px; }
-button {
-  width: 100%;
-  padding: 14px;
-  border: 0;
-  border-radius: 9px;
-  background: #38bdf8;
-  color: #082032;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-button:disabled { opacity: .5; cursor: not-allowed; }
-#status {
-  margin-top: 20px;
-  padding: 12px;
-  border-radius: 8px;
-  background: #0f172a;
-  color: #cbd5e1;
-  overflow-wrap: anywhere;
-}
-.footer {
-  color: #64748b;
-  font-size: 12px;
-  margin-top: 25px;
-  text-align: center;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Arham Zia Ashiq — DevOps and Cloud Engineer portfolio featuring AWS, Jenkins, Docker, Linux, Terraform and CI/CD projects.">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Arham Zia Ashiq | DevOps & Cloud Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f5f4ef;--ink:#17251f;--muted:#68766e;--line:#dce1d9;--green:#176b50;--lime:#c9ef72;--card:#fffefa;--dark:#14251e;--orange:#df784e}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope, sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}.mono,.eyebrow,.section-no,.tag,.meta,.label{font-family:"DM Mono",monospace;letter-spacing:.06em}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#f5f4efed;backdrop-filter:blur(14px);z-index:10;padding:0 max(24px,calc((100vw - 1160px)/2))}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.04em;font-size:13px}.brand-mark{display:grid;place-items:center;width:36px;height:36px;background:var(--green);color:white;border-radius:10px;font:500 12px "DM Mono"}.brand b{color:var(--green)}nav{display:flex;align-items:center;gap:30px;font-size:12px;font-weight:700;color:#536259}nav a:hover,.text-link:hover{color:var(--green)}.nav-cta{background:var(--dark);color:white;padding:11px 16px;border-radius:5px}.nav-cta:hover{color:var(--lime)}.menu{display:none;border:0;background:none;font-size:24px;color:var(--ink)}
+.hero{min-height:650px;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;padding-top:75px;padding-bottom:95px}.eyebrow{font-size:10px;color:var(--green);font-weight:500}.eyebrow:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#69a66f;margin:0 10px 1px 0;box-shadow:0 0 0 4px #69a66f20}.hero h1{font-size:clamp(58px,8vw,100px);line-height:.98;letter-spacing:-.085em;margin:25px 0 20px;font-weight:800}.hero h1 span{color:var(--green)}.hero h2{font-size:clamp(21px,2.8vw,31px);line-height:1.35;letter-spacing:-.04em;margin:0 0 20px}.hero-copy>p{max-width:540px;color:var(--muted);font-size:14px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0}.btn{display:inline-flex;align-items:center;gap:14px;padding:13px 18px;border:1px solid var(--dark);font-size:11px;font-weight:800;border-radius:4px}.btn.primary{background:var(--dark);color:white}.btn.primary:hover{background:var(--green);border-color:var(--green)}.btn.secondary{border-color:#cbd2c9}.btn.secondary:hover{border-color:var(--green);color:var(--green)}.meta{font-size:9px;color:#7b887f;display:flex;gap:14px;align-items:center;flex-wrap:wrap}.meta i{width:30px;height:1px;background:#b8c3b9}.hero-art{position:relative;min-height:420px;display:grid;place-items:center}.halo{position:absolute;width:370px;height:370px;border:1px solid #b7c8b7;border-radius:50%;box-shadow:0 0 0 35px #e9eee6,0 0 0 36px #dce5dc}.terminal{position:relative;width:min(100%,420px);background:var(--dark);border-radius:12px;box-shadow:0 28px 70px #14251e28;overflow:hidden;transform:rotate(-2deg);color:#eaf1e9}.term-head{height:45px;display:flex;align-items:center;gap:7px;padding:0 17px;border-bottom:1px solid #ffffff18;color:#a6b5a9;font:10px "DM Mono"}.dot{width:7px;height:7px;border-radius:50%;background:#e28b6b}.dot:nth-child(2){background:#e6c66d}.dot:nth-child(3){background:#7fc49b}.term-head span:last-child{margin-left:auto;color:var(--lime);font-size:8px}.term-body{padding:26px 28px 22px;font:11px/1.9 "DM Mono";color:#b4c2b6}.term-body .prompt{color:var(--lime)}.term-body h3{font:700 24px Manrope;color:white;margin:3px 0 18px}.term-body .value{color:#b9e58a;padding-left:18px}.term-foot{padding:13px 18px;border-top:1px solid #ffffff18;color:#93a397;font:8px "DM Mono";letter-spacing:.12em;display:flex;justify-content:space-between}.float{position:absolute;background:var(--card);border:1px solid var(--line);padding:10px 13px;border-radius:5px;box-shadow:0 10px 25px #17251f0c;font:9px "DM Mono";color:var(--green)}.float.one{top:38px;right:0}.float.two{bottom:55px;left:0}.float.three{bottom:5px;right:22px;background:var(--lime);border-color:var(--lime);color:var(--dark)}.ticker{background:var(--dark);color:#dbe5db;overflow:hidden}.ticker-inner{display:flex;justify-content:space-between;gap:25px;white-space:nowrap;padding:17px 0;font:9px "DM Mono";letter-spacing:.12em}.ticker b{color:var(--lime);font-weight:400}.section{padding-top:105px;padding-bottom:95px}.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:25px;margin-bottom:45px}.section-no{font-size:10px;color:var(--green);margin:10px 0}.section-head h2{font-size:clamp(35px,5vw,55px);line-height:1.08;letter-spacing:-.07em;margin:0}.section-head h2 span{color:#89968c}.section-intro{max-width:350px;color:var(--muted);font-size:12px;margin-top:10px}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px}.about-lead{font-size:21px;line-height:1.55;letter-spacing:-.03em}.about-lead p+p{font-size:13px;line-height:1.9;color:var(--muted);letter-spacing:0}.facts{display:grid;gap:0}.fact{display:grid;grid-template-columns:40px 1fr;gap:15px;padding:18px 0;border-bottom:1px solid var(--line)}.fact .num{font:10px "DM Mono";color:var(--green);padding-top:3px}.fact strong{font-size:13px}.fact p{font-size:11px;color:var(--muted);margin:4px 0 0}.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.skill{background:var(--card);border:1px solid var(--line);padding:22px;border-radius:7px;min-height:155px;transition:.2s}.skill:hover,.project:hover{transform:translateY(-3px);border-color:#8eae91}.skill-icon{font-size:20px;color:var(--green)}.skill small{float:right;font:8px "DM Mono";color:#8a968c}.skill h3{font-size:14px;margin:15px 0 4px}.skill p{font-size:11px;color:var(--muted);margin:0}.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.project{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:.2s}.project-top{height:145px;background:#e6ece4;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.project:nth-child(2) .project-top{background:#e9e8df}.project:nth-child(3) .project-top{background:#e6e9e9}.project:nth-child(4) .project-top{background:#e9e6df}.diagram{display:flex;align-items:center;gap:9px}.node{background:var(--dark);color:#f6f7ef;padding:12px 13px;border-radius:5px;text-align:center;min-width:78px;font:9px "DM Mono";box-shadow:0 7px 16px #17251f18}.node em{display:block;color:var(--lime);font-style:normal;font-size:7px;margin-top:4px}.arrow{color:var(--green);font-size:20px}.big-symbol{font-size:55px;color:var(--green);font-weight:800;letter-spacing:-.08em}.project-content{padding:22px}.label{font-size:8px;color:var(--green)}.project h3{font-size:20px;letter-spacing:-.04em;margin:7px 0}.project p{font-size:11px;color:var(--muted);line-height:1.8;margin:8px 0 15px}.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.tag{font-size:8px;color:#52645a;background:#edf1eb;padding:5px 8px;border-radius:3px}.text-link{display:inline-flex;gap:9px;font-size:10px;font-weight:800;color:var(--green);margin-top:5px}.project-note{margin-top:18px;padding:15px 18px;background:#e9eee7;border-left:3px solid var(--green);font-size:10px;color:#5c6a60}.timeline{max-width:800px;margin-left:auto;border-left:1px solid #cbd5ca;padding-left:28px}.timeline-item{position:relative;display:grid;grid-template-columns:100px 1fr;gap:25px;padding-bottom:30px}.timeline-item:before{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--green);left:-33px;top:7px}.timeline-date{font:10px "DM Mono";color:var(--green)}.timeline h3{font-size:14px;margin:0 0 5px}.timeline p{font-size:11px;color:var(--muted);margin:0}.contact{background:var(--dark);color:#edf3eb;padding:85px 0 25px}.contact .section-no{color:var(--lime)}.contact h2{font-size:clamp(42px,6vw,68px);line-height:1.08;letter-spacing:-.075em;margin:15px 0}.contact h2 span{color:var(--lime)}.contact-copy{max-width:520px;color:#aebcaf;font-size:12px}.contact .btn.primary{background:var(--lime);color:var(--dark);border-color:var(--lime)}.contact .btn.secondary{border-color:#526458;color:#e5eee4}.contact-bottom{display:flex;justify-content:space-between;gap:15px;border-top:1px solid #ffffff20;margin-top:65px;padding-top:20px;color:#91a092;font:8px "DM Mono";letter-spacing:.08em}.contact-bottom a{color:var(--lime)}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;gap:15px;padding-top:65px}.hero-art{min-height:390px}.about-grid{gap:35px}.section-head{display:block}.section-intro{margin-top:18px}.ticker-inner{justify-content:flex-start}.topbar{padding:0 24px}nav{gap:17px}}
+    @media(max-width:620px){.wrap{width:calc(100% - 36px)}.topbar{height:68px}.menu{display:block}nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);padding:20px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:18px}nav.open{display:flex}.nav-cta{text-align:center}.hero{padding-top:55px;padding-bottom:65px;min-height:auto}.hero h1{font-size:66px}.hero-art{min-height:330px}.halo{width:270px;height:270px;box-shadow:0 0 0 22px #e9eee6,0 0 0 23px #dce5dc}.terminal{width:calc(100% - 20px)}.float.one{right:-3px;top:12px}.float.two{left:-5px;bottom:45px}.section{padding-top:75px;padding-bottom:65px}.about-grid,.projects{grid-template-columns:1fr}.about-grid{gap:25px}.skills{grid-template-columns:1fr 1fr;gap:9px}.skill{padding:15px;min-height:145px}.skill small{font-size:7px}.project-top{height:125px}.timeline-item{grid-template-columns:1fr;gap:5px}.contact{padding-top:65px}.contact-bottom{flex-wrap:wrap}.contact-bottom span:nth-child(2){display:none}}
+    @media(max-width:390px){.skills{grid-template-columns:1fr}.hero h1{font-size:58px}.diagram{gap:5px}.node{min-width:68px;padding:10px 7px}}
+  </style>
 </head>
 <body>
-<div class="container">
-  <h1>☁️ Cloud File Tracker</h1>
-  <p class="subtitle">
-    Securely upload files to Amazon S3. File metadata is
-    automatically processed and stored in DynamoDB.
-  </p>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-mark">AZ</span><span>ARHAM ZIA <b>.</b></span></a>
+  <button class="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav id="nav"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a class="nav-cta" href="#contact">Let's connect ↗</a></nav>
+</header>
+<main>
+  <section class="hero wrap" id="home">
+    <div class="hero-copy">
+      <div class="eyebrow">OPEN TO JUNIOR DEVOPS & CLOUD OPPORTUNITIES</div>
+      <h1>Arham <span>Zia.</span></h1>
+      <h2>Cloud foundations.<br>Automation mindset.</h2>
+      <p>Entry-level DevOps and Cloud Engineer focused on AWS, Linux, CI/CD and infrastructure automation. I learn by building practical environments, connecting services and turning manual deployment steps into repeatable workflows.</p>
+      <div class="actions"><a class="btn primary" href="#projects">Explore projects ↘</a><a class="btn secondary" href="#contact">Get in touch ↗</a></div>
+      <div class="meta"><span>PAKISTAN</span><i></i><span>BS INFORMATION TECHNOLOGY · GCUF · 2026</span></div>
+    </div>
+    <div class="hero-art" aria-label="Terminal illustration showing cloud engineering focus">
+      <div class="halo"></div>
+      <div class="terminal">
+        <div class="term-head"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>arham@cloud-lab:~</span><span>● READY</span></div>
+        <div class="term-body">
+          <div><b class="prompt">$</b> whoami</div><h3>arham-zia</h3>
+          <div><b class="prompt">$</b> cat focus.txt</div>
+          <div class="value">AWS cloud services</div><div class="value">CI/CD automation</div><div class="value">Linux & containers</div>
+          <div style="margin-top:17px"><b class="prompt">$</b> build · learn · improve<span class="prompt">_</span></div>
+        </div>
+        <div class="term-foot"><span>INFRASTRUCTURE / AUTOMATION</span><span>2026</span></div>
+      </div>
+      <div class="float one">☁ AWS CLOUD</div><div class="float two">▣ DOCKER</div><div class="float three">↗ CI / CD</div>
+    </div>
+  </section>
+  <div class="ticker"><div class="wrap ticker-inner"><span>AWS</span><b>✳</b><span>LINUX</span><b>✳</b><span>DOCKER</span><b>✳</b><span>JENKINS</span><b>✳</b><span>KUBERNETES</span><b>✳</b><span>TERRAFORM</span><b>✳</b><span>PYTHON</span><b>✳</b><span>GITHUB</span></div></div>
 
-  <div class="upload-area">
-    <h3>Select a file</h3>
-    <input type="file" id="fileInput">
+  <section class="section wrap" id="about">
+    <div class="section-head"><div><p class="section-no">01 / ABOUT</p><h2>Curious mind.<br><span>Infrastructure mindset.</span></h2></div><p class="section-intro">A practical learner who enjoys understanding how cloud resources, networks and delivery pipelines work together.</p></div>
+    <div class="about-grid">
+      <div class="about-lead">I’m an Information Technology graduate building hands-on capability across cloud infrastructure and DevOps.<p>I learn by creating environments, connecting AWS services, deploying applications and troubleshooting real issues. My goal is to contribute to reliable systems and consistent software delivery through automation.</p></div>
+      <div class="facts">
+        <div class="fact"><span class="num">01</span><div><strong>Cloud & networking</strong><p>Practised EC2, IAM, VPC, public/private subnets, routing, NAT and VPC Peering.</p></div></div>
+        <div class="fact"><span class="num">02</span><div><strong>CI/CD workflows</strong><p>Built Jenkins workflows connected to GitHub for automated application and website deployments.</p></div></div>
+        <div class="fact"><span class="num">03</span><div><strong>Containers & automation</strong><p>Worked with Docker, Docker Compose, Kubernetes fundamentals and Terraform-based infrastructure concepts.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="skills">
+    <div class="section-head"><div><p class="section-no">02 / TOOLKIT</p><h2>Tools I work<br><span>and learn with.</span></h2></div><p class="section-intro">A growing toolkit developed through projects, labs and practical troubleshooting.</p></div>
+    <div class="skills">
+      <article class="skill"><span class="skill-icon">⌘</span><small>HANDS-ON</small><h3>Linux & systems</h3><p>Ubuntu · Linux CLI · SSH · System administration</p></article>
+      <article class="skill"><span class="skill-icon">☁</span><small>HANDS-ON</small><h3>AWS & cloud</h3><p>EC2 · IAM · VPC · S3 · Lambda · DynamoDB</p></article>
+      <article class="skill"><span class="skill-icon">▣</span><small>HANDS-ON</small><h3>Containers</h3><p>Docker · Docker Compose · Kubernetes fundamentals</p></article>
+      <article class="skill"><span class="skill-icon">⎇</span><small>HANDS-ON</small><h3>CI/CD & Git</h3><p>Jenkins · Git · GitHub · GitHub Actions</p></article>
+      <article class="skill"><span class="skill-icon">{ }</span><small>WORKING KNOWLEDGE</small><h3>Programming</h3><p>Python · Flask · REST APIs · Bash basics</p></article>
+      <article class="skill"><span class="skill-icon">⌗</span><small>LEARNING</small><h3>Infrastructure as code</h3><p>Terraform · AWS provider · YAML</p></article>
+    </div>
+  </section>
+
+  <section class="section wrap" id="projects">
+    <div class="section-head"><div><p class="section-no">03 / SELECTED PROJECTS</p><h2>Built to learn.<br><span>Made to work.</span></h2></div><p class="section-intro">Practical projects and labs demonstrating cloud fundamentals, container workflows and deployment automation.</p></div>
+    <div class="projects">
+      <article class="project">
+        <div class="project-top"><div class="diagram"><div class="node">GitHub<em>SOURCE</em></div><b class="arrow">→</b><div class="node">Jenkins<em>CI PIPELINE</em></div><b class="arrow">→</b><div class="node">Docker<em>IMAGE</em></div></div></div>
+        <div class="project-content"><div class="label">PROJECT 01 · APPLICATION CI</div><h3>RetailOps — CI Pipeline</h3><p>Containerized a Flask inventory application backed by PostgreSQL and created a Jenkins pipeline to check Python syntax and build the Docker image from the GitHub repository.</p><div class="tags"><span class="tag">Flask</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">Jenkins</span><span class="tag">GitHub</span></div><a class="text-link" href="https://github.com/arham-46/RetailOps_Ready_Application" target="_blank" rel="noopener">View repository ↗</a></div>
+      </article>
+      <article class="project">
+        <div class="project-top"><div class="diagram"><div class="node">GitHub<em>PUSH</em></div><b class="arrow">→</b><div class="node">Jenkins<em>WEBHOOK</em></div><b class="arrow">→</b><div class="node">Amazon S3<em>DEPLOY</em></div></div></div>
+        <div class="project-content"><div class="label">PROJECT 02 · AUTOMATED DEPLOYMENT</div><h3>GitHub → Jenkins → S3</h3><p>Created an automated static website deployment workflow. A GitHub push webhook triggers Jenkins, which checks out the repository and uses AWS CLI to sync website files to an Amazon S3 bucket.</p><div class="tags"><span class="tag">GitHub Webhooks</span><span class="tag">Jenkinsfile</span><span class="tag">AWS CLI</span><span class="tag">Amazon S3</span><span class="tag">CI/CD</span></div><a class="text-link" href="https://github.com/arham-46/arham-devops-portfolio" target="_blank" rel="noopener">View repository ↗</a></div>
+      </article>
+      <article class="project">
+        <div class="project-top"><div class="diagram"><div class="node">Public<br>Subnet<em>EC2 / IGW</em></div><b class="arrow">↔</b><div class="node">Private<br>Subnet<em>EC2 / NAT</em></div></div></div>
+        <div class="project-content"><div class="label">PROJECT 03 · AWS NETWORKING LAB</div><h3>VPC & Network Connectivity</h3><p>Built AWS VPC environments with public and private subnets, route tables, Internet and NAT Gateways. Practised bastion access, private-instance internet access and VPC Peering with routes in both directions.</p><div class="tags"><span class="tag">Amazon VPC</span><span class="tag">EC2</span><span class="tag">Route Tables</span><span class="tag">NAT Gateway</span><span class="tag">VPC Peering</span></div></div>
+      </article>
+      <article class="project">
+        <div class="project-top"><div class="big-symbol">IaC ↗ AWS</div></div>
+        <div class="project-content"><div class="label">PROJECT 04 · INFRASTRUCTURE AUTOMATION</div><h3>Terraform AWS Infrastructure</h3><p>Practised Infrastructure as Code concepts by defining AWS networking and EC2 resources with Terraform, including provider configuration and Docker bootstrapping concepts.</p><div class="tags"><span class="tag">Terraform</span><span class="tag">AWS</span><span class="tag">VPC</span><span class="tag">EC2</span><span class="tag">IaC</span></div></div>
+      </article>
+    </div>
+    <div class="project-note"><strong>Project scope:</strong> The projects above describe the work completed in these areas. The separate API Gateway / serverless file-tracker project is intentionally not included.</div>
+  </section>
+
+  <section class="section wrap" id="journey">
+    <div class="section-head"><div><p class="section-no">04 / JOURNEY</p><h2>Learning with<br><span>purpose.</span></h2></div><p class="section-intro">Building a strong foundation through education, hands-on labs and self-directed engineering projects.</p></div>
+    <div class="timeline">
+      <div class="timeline-item"><span class="timeline-date">2022 — 2026</span><div><h3>BS Information Technology</h3><p>Government College University Faisalabad (GCUF). Studied IT foundations and developed practical technical skills alongside academic work.</p></div></div>
+      <div class="timeline-item"><span class="timeline-date">2026 · CURRENT</span><div><h3>DevOps & Cloud Engineering Practice</h3><p>Working with AWS, Linux, Docker, Jenkins, GitHub, Terraform and Kubernetes fundamentals through practical projects and labs.</p></div></div>
+    </div>
+  </section>
+</main>
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <p class="section-no">05 / CONTACT</p><h2>Let's build<br><span>something reliable.</span></h2>
+    <p class="contact-copy">Interested in junior DevOps, Cloud or Infrastructure Engineering opportunities. I’d be glad to connect and discuss practical projects and ways I can contribute.</p>
+    <div class="actions"><a class="btn primary" href="mailto:arhamzia950@gmail.com">Email me ↗</a><a class="btn secondary" href="https://github.com/arham-46" target="_blank" rel="noopener">GitHub profile ↗</a></div>
+    <div class="contact-bottom"><span>ARHAM ZIA ASHIQ © 2026</span><span>HTML · CSS · JAVASCRIPT</span><a href="#home">BACK TO TOP ↑</a></div>
   </div>
-
-  <button id="uploadButton" onclick="uploadFile()">
-    Upload to AWS
-  </button>
-
-  <div id="status">Waiting for a file...</div>
-
-  <p class="footer">
-    Powered by Amazon S3 · AWS Lambda · API Gateway · DynamoDB
-  </p>
-</div>
-
+</footer>
 <script>
-const API_URL =
-  "https://afm9jiz06i.execute-api.ap-southeast-2.amazonaws.com/generate-upload-url";
-
-async function uploadFile() {
-  const input = document.getElementById("fileInput");
-  const button = document.getElementById("uploadButton");
-  const status = document.getElementById("status");
-  const file = input.files[0];
-
-  if (!file) {
-    status.textContent = "Please select a file first.";
-    return;
-  }
-
-  button.disabled = true;
-
-  try {
-    status.textContent = "Requesting secure upload URL...";
-
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ file_name: file.name })
-    });
-
-    if (!response.ok) {
-      throw new Error("Could not generate upload URL.");
-    }
-
-    const data = await response.json();
-
-    status.textContent = "Uploading file to Amazon S3...";
-
-    const uploadResponse = await fetch(data.upload_url, {
-      method: "PUT",
-      body: file
-    });
-
-    if (!uploadResponse.ok) {
-      throw new Error("S3 upload failed: HTTP " + uploadResponse.status);
-    }
-
-    status.textContent =
-      "Upload successful! File key: " + data.file_key;
-
-  } catch (error) {
-    status.textContent = "Error: " + error.message;
-  } finally {
-    button.disabled = false;
-  }
-}
+  const menuButton = document.querySelector(".menu");
+  const nav = document.querySelector("#nav");
+  menuButton.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+  });
+  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+  }));
 </script>
 </body>
 </html>
-```
